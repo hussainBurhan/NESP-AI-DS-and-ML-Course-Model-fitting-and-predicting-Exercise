@@ -31,6 +31,11 @@ clf = RandomForestClassifier().fit(x_train, y_train)
 # Predicting the target variable
 y_predicted = clf.predict(x_test)
 
+# predicting probability
+predicted_proba = clf.predict_proba(x_test)[:5]
+print('predicted probability:')
+print(predicted_proba)
+
 # Printing the predicted values
 print('y_predicted:')
 print(y_predicted)
@@ -49,6 +54,8 @@ print(clf.score(x_test, y_test))
 # Importing accuracy_score from sklearn for accuracy calculation
 from sklearn.metrics import accuracy_score
 
+import utils.transport
+import utils.session
 # Calculating accuracy using Method 2 (accuracy_score)
 print('Method 2 accuracy')
 print(accuracy_score(y_test, y_predicted))
